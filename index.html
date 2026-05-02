@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>RemitFácil · Envía dinero</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body data-theme="light">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="10" fill="currentColor" opacity="0.12"/>
+          <path d="M8 16h16M20 11l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="logo-text">RemitFácil</span>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+    <p class="tagline">Envía dinero fácil</p>
+  </header>
+
+  <main class="main">
+
+    <!-- SELECTOR BRL / VES -->
+    <section class="card selector-card">
+      <div class="currency-pair">
+        <div class="currency-btn" id="fromCurrency">
+          <span class="currency-flag">🇧🇷</span>
+          <span class="currency-code" id="fromCode">BRL</span>
+          <span class="currency-name" id="fromName">Real</span>
+        </div>
+
+        <button class="swap-btn" id="swapBtn" aria-label="Intercambiar monedas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/>
+          </svg>
+        </button>
+
+        <div class="currency-btn" id="toCurrency">
+          <span class="currency-flag">🇻🇪</span>
+          <span class="currency-code" id="toCode">VES</span>
+          <span class="currency-name" id="toName">Bolívar</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- INPUT MONTO -->
+    <section class="card input-card">
+      <label class="input-label" for="amountInput">Monto a enviar</label>
+      <div class="input-wrapper">
+        <span class="input-currency-symbol" id="inputSymbol">R$</span>
+        <input
+          type="text"
+          id="amountInput"
+          class="amount-input"
+          value="100"
+          inputmode="decimal"
+          autocomplete="off"
+          placeholder="0"
+        />
+      </div>
+    </section>
+
+    <!-- RESULTADO PRINCIPAL -->
+    <section class="card result-card" id="resultCard">
+      <p class="result-label">El destinatario recibe</p>
+      <div class="result-amount-wrap">
+        <span class="result-amount" id="resultAmount">11.700,00</span>
+        <span class="result-currency" id="resultCurrency">VES</span>
+      </div>
+      <div class="result-usd">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" class="usd-icon">
+          <circle cx="8" cy="8" r="6.5"/>
+          <path d="M8 4.5v7M6 6.5c0-.83.67-1.5 1.5-1.5h1a1.5 1.5 0 0 1 0 3H8a1.5 1.5 0 0 0 0 3h1c.83 0 1.5-.67 1.5-1.5"/>
+        </svg>
+        <span id="resultUSD">≈ 24,12 USD</span>
+        <span class="bcv-badge">Ref. BCV</span>
+      </div>
+    </section>
+
+    <!-- BLOQUE TASAS -->
+    <section class="rates-section">
+      <p class="section-title">Tasas del día</p>
+      <div class="rates-grid">
+        <div class="rate-pill">
+          <span class="rate-label">Brasil → Venezuela</span>
+          <span class="rate-value">117,00</span>
+        </div>
+        <div class="rate-pill">
+          <span class="rate-label">Venezuela → Brasil</span>
+          <span class="rate-value">138,00</span>
+        </div>
+        <div class="rate-pill rate-bcv">
+          <span class="rate-label">Dólar BCV</span>
+          <span class="rate-value">485,00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PILLS INFO -->
+    <div class="info-pills">
+      <span class="pill">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" class="pill-icon">
+          <circle cx="8" cy="8" r="6.5"/><polyline points="8,4 8,8 11,10"/>
+        </svg>
+        15–30 min
+      </span>
+      <span class="pill">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" class="pill-icon">
+          <path d="M8 2L3 5v4c0 3 2.5 5.2 5 6 2.5-.8 5-3 5-6V5L8 2z"/>
+        </svg>
+        Seguro y confiable
+      </span>
+    </div>
+
+    <!-- CTA -->
+    <button class="cta-btn" id="ctaBtn">
+      <span class="cta-main">Enviar dinero ahora</span>
+      <span class="cta-sub">Cotizar por WhatsApp</span>
+    </button>
+
+    <!-- BLOQUE CONFIANZA -->
+    <div class="trust-block">
+      <div class="trust-item">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" class="trust-icon">
+          <path d="M10 2L4 5.5v5c0 3.75 2.67 7.26 6 8.5 3.33-1.24 6-4.75 6-8.5v-5L10 2z"/>
+          <polyline points="7,10 9,12 13,8"/>
+        </svg>
+        <span>Proceso seguro y confidencial</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" class="trust-icon">
+          <circle cx="9" cy="7" r="4"/><path d="M2 17c0-3.31 3.13-6 7-6s7 2.69 7 6"/><circle cx="17" cy="10" r="3"/><path d="M14 16c0-2.21 1.34-4 3-4"/>
+        </svg>
+        <span>Atención personalizada</span>
+      </div>
+    </div>
+
+    <!-- DIVISOR -->
+    <div class="divider">
+      <span>Calculadora en USD</span>
+    </div>
+
+    <!-- BLOQUE USD -->
+    <section class="usd-block" id="usdBlock">
+      <p class="usd-block-title">¿Cuánto quieres enviar en dólares?</p>
+
+      <div class="usd-input-row">
+        <span class="usd-symbol">$</span>
+        <input
+          type="text"
+          id="usdInput"
+          class="usd-input"
+          value="20"
+          inputmode="decimal"
+          autocomplete="off"
+          placeholder="0"
+        />
+        <span class="usd-label-inline">USD</span>
+      </div>
+
+      <div class="usd-results">
+        <div class="usd-result-row">
+          <span class="usd-row-label">
+            <span class="flag-small">🇧🇷</span>
+            Transferyes en Brasil
+          </span>
+          <span class="usd-row-value" id="usdToBRL">82,91 BRL</span>
+        </div>
+        <div class="usd-divider-line"></div>
+        <div class="usd-result-row highlight-row">
+          <span class="usd-row-label">
+            <span class="flag-small">🇻🇪</span>
+            Reciben en Venezuela
+          </span>
+          <span class="usd-row-value large-val" id="usdToVES">9.700,00 VES</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Tasas referenciales · No financiero</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
